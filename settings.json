@@ -8,7 +8,7 @@
   "server": {
     "ip": "MysticNinjaStar.aternos.me",
     "port": 61369,
-    "version": "1.21.1"
+    "version": "1.26.3"
   },
   "position": {
     "enabled": true,
