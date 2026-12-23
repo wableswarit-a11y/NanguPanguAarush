@@ -443,6 +443,8 @@ function createBot() {
 
     // Handle disconnection
     bot.on('end', (reason) => {
+      // Otherwise this attempt's timeout can cut off a later one
+      clearTimeout(connectionTimeout);
       const wasSpawned = botState.connected;
       console.log(`[Bot] Disconnected: ${reason || 'Unknown reason'}`);
       botState.connected = false;
@@ -486,12 +488,14 @@ function createBot() {
 }
 
 function scheduleReconnect() {
-  if (reconnectTimeout) {
-    clearTimeout(reconnectTimeout);
-  }
-
+  // A kick fires both 'kicked' and 'end'. The second call must leave the
+  // pending timer alone, or the bot never retries.
   if (isReconnecting) {
     return;
+  }
+
+  if (reconnectTimeout) {
+    clearTimeout(reconnectTimeout);
   }
 
   isReconnecting = true;
